@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Harisankar & Athira — Wedding Invitation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --gold: #c5a059;
+      --gold-light: #e6c885;
+      --bg: #fdfaf5;
+      --text: #2c241e;
+      --muted: #6e5f53;
+      --card: #ffffff;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    .music-btn {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 1000;
+      background: var(--gold);
+      color: #fff;
+      border: none;
+      border-radius: 50px;
+      padding: 12px 18px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(197, 160, 89, 0.4);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: transform 0.2s;
+    }
+    .music-btn:hover { transform: scale(1.05); }
+    header.hero {
+      min-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 40px 20px;
+      background: radial-gradient(circle at top, #fff7e6 0%, #fdfaf5 70%);
+      border-bottom: 1px solid rgba(197, 160, 89, 0.3);
+      position: relative;
+    }
+    .monogram {
+      width: 84px;
+      height: 84px;
+      border: 2px solid var(--gold);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Cinzel', serif;
+      font-size: 22px;
+      color: var(--gold);
+      margin-bottom: 24px;
+      letter-spacing: 2px;
+    }
+    .subtitle {
+      text-transform: uppercase;
+      letter-spacing: 4px;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+    h1.names {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(2.2rem, 6vw, 4rem);
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.2;
+      margin-bottom: 12px;
+    }
+    h1.names span {
+      display: block;
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 0.6em;
+      color: var(--gold);
+      margin: 4px 0;
+    }
+    .hero-quote {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 20px;
+      font-style: italic;
+      color: var(--muted);
+      max-width: 520px;
+      margin: 16px auto 28px;
+    }
+    .date-badge {
+      display: inline-block;
+      padding: 10px 26px;
+      border-top: 1px solid var(--gold);
+      border-bottom: 1px solid var(--gold);
+      font-family: 'Cinzel', serif;
+      letter-spacing: 3px;
+      font-size: 15px;
+      color: var(--text);
+    }
+    section {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 64px 20px;
+      text-align: center;
+    }
+    h2.section-title {
+      font-family: 'Cinzel', serif;
+      font-size: 26px;
+      color: var(--gold);
+      margin-bottom: 10px;
+      letter-spacing: 2px;
+    }
+    p.section-desc {
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 32px;
+    }
+    /* Scratch Card */
+    .scratch-wrapper {
+      position: relative;
+      width: 300px;
+      height: 140px;
+      margin: 0 auto;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+      border: 2px solid var(--gold);
+      background: #fff;
+      user-select: none;
+    }
+    .scratch-secret {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: #fffdf8;
+      padding: 12px;
+    }
+    .scratch-secret strong {
+      font-family: 'Cinzel', serif;
+      font-size: 20px;
+      color: var(--text);
+    }
+    .scratch-secret span {
+      font-size: 13px;
+      color: var(--gold);
+      margin-top: 4px;
+      font-weight: 500;
+    }
+    canvas#scratchCanvas {
+      position: absolute;
+      inset: 0;
+      cursor: grab;
+      touch-action: none;
+    }
+    /* Countdown */
+    .countdown {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      max-width: 540px;
+      margin: 0 auto;
+    }
+    .time-box {
+      background: var(--card);
+      border: 1px solid rgba(197, 160, 89, 0.35);
+      border-radius: 12px;
+      padding: 18px 8px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+    }
+    .time-box .num {
+      font-family: 'Cinzel', serif;
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--gold);
+      display: block;
+    }
+    .time-box .lbl {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--muted);
+    }
+    /* Events */
+    .events-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+      margin-top: 20px;
+    }
+    .event-card {
+      background: var(--card);
+      padding: 32px 24px;
+      border-radius: 16px;
+      border: 1px solid rgba(197, 160, 89, 0.35);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.04);
+    }
+    .event-card h3 {
+      font-family: 'Cinzel', serif;
+      font-size: 20px;
+      margin-bottom: 12px;
+      color: var(--text);
+    }
+    .event-card p {
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .map-btn {
+      display: inline-block;
+      margin-top: 16px;
+      padding: 10px 22px;
+      background: var(--gold);
+      color: #fff;
+      text-decoration: none;
+      border-radius: 30px;
+      font-size: 13px;
+      font-weight: 500;
+      transition: background 0.2s;
+    }
+    .map-btn:hover { background: #b08d47; }
+    /* Gallery */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 16px;
+    }
+    .gallery-item {
+      aspect-ratio: 3 / 4;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid rgba(197, 160, 89, 0.3);
+      background: #f3ece1;
+      position: relative;
+    }
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.4s ease;
+    }
+    .gallery-item:hover img { transform: scale(1.05); }
+    footer {
+      text-align: center;
+      padding: 36px 20px;
+      background: #f6efe4;
+      border-top: 1px solid rgba(197, 160, 89, 0.3);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 18px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Background Music -->
+  <audio id="bgMusic" loop>
+    <source src="music1.mp3" type="audio/mpeg">
+  </audio>
+  <button class="music-btn" id="musicToggle">🎵 Play Music</button>
+
+  <!-- Hero Section -->
+  <header class="hero">
+    <div class="monogram">H &amp; A</div>
+    <p class="subtitle">Together With Their Families</p>
+    <h1 class="names">
+      Harisankar
+      <span>&amp;</span>
+      Athira
+    </h1>
+    <p class="hero-quote">"Two souls with but a single thought, two hearts that beat as one."</p>
+    <div class="date-badge">DECEMBER 22, 2026</div>
+  </header>
+
+  <!-- Scratch Card Section -->
+  <section>
+    <h2 class="section-title">Save The Date</h2>
+    <p class="section-desc">Scratch the gold card below to reveal our wedding date</p>
+    <div class="scratch-wrapper">
+      <div class="scratch-secret">
+        <strong>22 December 2026</strong>
+        <span>Tuesday • Haripad</span>
+      </div>
+      <canvas id="scratchCanvas" width="300" height="140"></canvas>
+    </div>
+  </section>
+
+  <!-- Countdown Section -->
+  <section style="padding-top: 10px;">
+    <h2 class="section-title">Counting Down</h2>
+    <p class="section-desc">Until we say "I Do"</p>
+    <div class="countdown">
+      <div class="time-box"><span class="num" id="days">00</span><span class="lbl">Days</span></div>
+      <div class="time-box"><span class="num" id="hours">00</span><span class="lbl">Hours</span></div>
+      <div class="time-box"><span class="num" id="minutes">00</span><span class="lbl">Mins</span></div>
+      <div class="time-box"><span class="num" id="seconds">00</span><span class="lbl">Secs</span></div>
+    </div>
+  </section>
+
+  <!-- Events Section -->
+  <section>
+    <h2 class="section-title">Wedding Celebrations</h2>
+    <p class="section-desc">We joyfully invite you to bless us with your presence</p>
+    <div class="events-grid">
+      <div class="event-card">
+        <h3>Wedding Ceremony</h3>
+        <p><strong>Tuesday, December 22, 2026</strong></p>
+        <p>Morning Muhurtham</p>
+        <p>Anaswara Auditorium, Muttom, Haripad</p>
+        <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=Anaswara+Auditorium+Muttom+Haripad" target="_blank">📍 View Location</a>
+      </div>
+      <div class="event-card">
+        <h3>Evening Reception</h3>
+        <p><strong>Tuesday, December 22, 2026</strong></p>
+        <p>6:00 PM Onwards</p>
+        <p>Anaswara Auditorium, Muttom, Haripad</p>
+        <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=Anaswara+Auditorium+Muttom+Haripad" target="_blank">📍 View Location</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Photo Gallery -->
+  <section>
+    <h2 class="section-title">Our Moments</h2>
+    <p class="section-desc">Captured memories before our forever begins</p>
+    <div class="gallery-grid" id="gallery"></div>
+  </section>
+
+  <footer>
+    With love, Harisankar &amp; Athira • See you at Muttom, Haripad!
+  </footer>
+
+  <script>
+    // 1. Photo Gallery Configuration (Upload photo1.jpg to photo4.jpg in GitHub)
+    const PHOTOS = [
+      "photo1.jpeg",
+      "photo2.jpeg",
+      "photo3.jpeg",
+      "photo4.jpeg" 
+    ];
+
+    const galleryEl = document.getElementById("gallery");
+    PHOTOS.forEach((src, index) => {
+      const div = document.createElement("div");
+      div.className = "gallery-item";
+      const img = document.createElement("img");
+      img.src = src;
+      img.alt = `Harisankar and Athira Moment ${index + 1}`;
+      img.onerror = () => {
+        img.src = "https://placehold.co/400x530/f3ece1/c5a059?text=Upload+" + src;
+      };
+      div.appendChild(img);
+      galleryEl.appendChild(div);
+    });
+
+    // 2. Music Toggle
+    const music = document.getElementById("bgMusic");
+    const musicBtn = document.getElementById("musicToggle");
+    let isPlaying = false;
+
+    musicBtn.addEventListener("click", () => {
+      if (isPlaying) {
+        music.pause();
+        musicBtn.textContent = "🎵 Play Music";
+      } else {
+        music.play().catch(() => alert("Please upload music.mp3 to your GitHub folder first!"));
+        musicBtn.textContent = "⏸ Pause Music";
+      }
+      isPlaying = !isPlaying;
+    });
+
+    // 3. Countdown Timer to December 22, 2026
+    const targetDate = new Date("December 22, 2026 10:00:00").getTime();
+    setInterval(() => {
+      const now = new Date().getTime();
+      const diff = targetDate - now;
+      if (diff <= 0) return;
+
+      document.getElementById("days").textContent = Math.floor(diff / (1000 * 60 * 60 * 24));
+      document.getElementById("hours").textContent = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      document.getElementById("minutes").textContent = Math.floor((diff / 1000 / 60) % 60);
+      document.getElementById("seconds").textContent = Math.floor((diff / 1000) % 60);
+    }, 1000);
+
+    // 4. Scratch Card Effect
+    const canvas = document.getElementById("scratchCanvas");
+    const ctx = canvas.getContext("2d");
+    const grad = ctx.createLinearGradient(0, 0, 300, 140);
+    grad.addColorStop(0, "#d4af37");
+    grad.addColorStop(0.5, "#f3e5ab");
+    grad.addColorStop(1, "#c5a059");
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, 300, 140);
+
+    ctx.fillStyle = "#5a4628";
+    ctx.font = "600 15px Montserrat, sans-serif";
+    ctx.textAlign = "center";
+    ctx.fillText("✨ Scratch Here ✨", 150, 75);
+
+    let scratching = false;
+    function scratch(e) {
+      if (!scratching) return;
+      const rect = canvas.getBoundingClientRect();
+      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+      const x = clientX - rect.left;
+      const y = clientY - rect.top;
+
+      ctx.globalCompositeOperation = "destination-out";
+      ctx.beginPath();
+      ctx.arc(x, y, 22, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    canvas.addEventListener("mousedown", () => scratching = true);
+    canvas.addEventListener("mouseup", () => scratching = false);
+    canvas.addEventListener("mousemove", scratch);
+    canvas.addEventListener("touchstart", () => scratching = true);
+    canvas.addEventListener("touchend", () => scratching = false);
+    canvas.addEventListener("touchmove", (e) => { e.preventDefault(); scratch(e); });
+  </script>
+</body>
+</html>
