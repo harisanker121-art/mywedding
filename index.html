@@ -6,45 +6,139 @@
   <title>Harisankar & Athira — Wedding Invitation</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
   <style>
     :root {
-      --gold: #c5a059;
-      --gold-light: #e6c885;
-      --bg: #fdfaf5;
-      --text: #2c241e;
-      --muted: #6e5f53;
-      --card: #ffffff;
+      --gold: #e6c278;
+      --gold-dark: #b88b3a;
+      --maroon: #4a0415;
+      --maroon-deep: #2b010b;
+      --text-light: #fff9ed;
+      --text-muted: #f2dfb6;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: 'Montserrat', sans-serif;
-      background: var(--bg);
-      color: var(--text);
+      /* Alternating Maroon & Gold Mixed Royal Background */
+      background: linear-gradient(
+        165deg,
+        #2b010b 0%,
+        #59071b 16%,
+        #9e7329 33%,
+        #4a0415 52%,
+        #8c621e 72%,
+        #380210 88%,
+        #6e4b14 100%
+      );
+      background-attachment: fixed;
+      color: var(--text-light);
       line-height: 1.6;
       overflow-x: hidden;
     }
+
+    /* Welcome Cover Overlay */
+    #welcome-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: radial-gradient(circle at center, #6b0921 0%, #3b0210 55%, #1f0007 100%);
+      border: 6px double var(--gold);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 24px;
+      transition: opacity 0.9s ease, transform 0.9s ease;
+    }
+    #welcome-screen.opened {
+      opacity: 0;
+      transform: scale(1.06);
+      pointer-events: none;
+    }
+    .welcome-frame {
+      max-width: 440px;
+      width: 100%;
+      padding: 40px 24px;
+      border-radius: 20px;
+      background: linear-gradient(145deg, rgba(74, 4, 21, 0.85), rgba(140, 98, 30, 0.35));
+      border: 1.5px solid var(--gold);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+    }
+    .welcome-tag {
+      font-size: 11px;
+      letter-spacing: 3.5px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 14px;
+    }
+    .welcome-names {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.8rem, 6vw, 2.7rem);
+      color: #fff6e0;
+      line-height: 1.25;
+      margin-bottom: 10px;
+    }
+    .welcome-names span {
+      display: block;
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      color: var(--gold);
+      font-size: 0.75em;
+    }
+    .welcome-details {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 19px;
+      color: var(--text-muted);
+      margin: 14px 0 28px;
+    }
+    .open-invite-btn {
+      background: linear-gradient(135deg, #f3d48b 0%, #c5963e 50%, #9e701e 100%);
+      color: #2b010b;
+      border: none;
+      border-radius: 50px;
+      padding: 15px 32px;
+      font-family: 'Cinzel', serif;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      cursor: pointer;
+      box-shadow: 0 8px 25px rgba(230, 194, 120, 0.45);
+      animation: pulseGlow 2s infinite;
+      transition: transform 0.2s;
+    }
+    .open-invite-btn:hover {
+      transform: scale(1.05);
+    }
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 15px rgba(230, 194, 120, 0.4); }
+      50% { box-shadow: 0 0 28px rgba(243, 212, 139, 0.85); }
+    }
+
+    /* Music Button */
     .music-btn {
       position: fixed;
       bottom: 20px;
       right: 20px;
       z-index: 1000;
-      background: var(--gold);
-      color: #fff;
-      border: none;
+      background: linear-gradient(135deg, #e6c278, #b08028);
+      color: #2b010b;
+      border: 1px solid #fff3d1;
       border-radius: 50px;
       padding: 12px 18px;
       font-family: 'Montserrat', sans-serif;
       font-size: 13px;
-      font-weight: 500;
+      font-weight: 600;
       cursor: pointer;
-      box-shadow: 0 6px 20px rgba(197, 160, 89, 0.4);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
       display: flex;
       align-items: center;
       gap: 8px;
       transition: transform 0.2s;
     }
     .music-btn:hover { transform: scale(1.05); }
+
+    /* Hero Section */
     header.hero {
       min-height: 92vh;
       display: flex;
@@ -53,14 +147,15 @@
       align-items: center;
       text-align: center;
       padding: 40px 20px;
-      background: radial-gradient(circle at top, #fff7e6 0%, #fdfaf5 70%);
-      border-bottom: 1px solid rgba(197, 160, 89, 0.3);
+      background: radial-gradient(circle at top, rgba(197, 150, 62, 0.28) 0%, rgba(43, 1, 11, 0.72) 75%);
+      border-bottom: 1px solid rgba(230, 194, 120, 0.45);
       position: relative;
     }
     .monogram {
-      width: 84px;
-      height: 84px;
+      width: 88px;
+      height: 88px;
       border: 2px solid var(--gold);
+      background: rgba(43, 1, 11, 0.6);
       border-radius: 50%;
       display: flex;
       align-items: center;
@@ -70,21 +165,23 @@
       color: var(--gold);
       margin-bottom: 24px;
       letter-spacing: 2px;
+      box-shadow: 0 0 20px rgba(230, 194, 120, 0.25);
     }
     .subtitle {
       text-transform: uppercase;
       letter-spacing: 4px;
       font-size: 12px;
-      color: var(--muted);
+      color: var(--gold);
       margin-bottom: 14px;
     }
     h1.names {
       font-family: 'Cinzel', serif;
       font-size: clamp(2.2rem, 6vw, 4rem);
       font-weight: 700;
-      color: var(--text);
+      color: #fff9ed;
       line-height: 1.2;
       margin-bottom: 12px;
+      text-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
     }
     h1.names span {
       display: block;
@@ -96,22 +193,24 @@
     }
     .hero-quote {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 20px;
+      font-size: 21px;
       font-style: italic;
-      color: var(--muted);
+      color: var(--text-muted);
       max-width: 520px;
       margin: 16px auto 28px;
     }
     .date-badge {
       display: inline-block;
-      padding: 10px 26px;
-      border-top: 1px solid var(--gold);
-      border-bottom: 1px solid var(--gold);
+      padding: 10px 28px;
+      background: rgba(43, 1, 11, 0.55);
+      border-top: 1.5px solid var(--gold);
+      border-bottom: 1.5px solid var(--gold);
       font-family: 'Cinzel', serif;
       letter-spacing: 3px;
       font-size: 15px;
-      color: var(--text);
+      color: var(--gold);
     }
+
     section {
       max-width: 900px;
       margin: 0 auto;
@@ -124,12 +223,14 @@
       color: var(--gold);
       margin-bottom: 10px;
       letter-spacing: 2px;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
     }
     p.section-desc {
-      color: var(--muted);
+      color: var(--text-muted);
       font-size: 14px;
       margin-bottom: 32px;
     }
+
     /* Scratch Card */
     .scratch-wrapper {
       position: relative;
@@ -138,9 +239,9 @@
       margin: 0 auto;
       border-radius: 16px;
       overflow: hidden;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
       border: 2px solid var(--gold);
-      background: #fff;
+      background: #3b0210;
       user-select: none;
     }
     .scratch-secret {
@@ -150,13 +251,13 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      background: #fffdf8;
+      background: linear-gradient(135deg, #4a0415, #2b010b);
       padding: 12px;
     }
     .scratch-secret strong {
       font-family: 'Cinzel', serif;
       font-size: 20px;
-      color: var(--text);
+      color: #fff9ed;
     }
     .scratch-secret span {
       font-size: 13px;
@@ -170,6 +271,7 @@
       cursor: grab;
       touch-action: none;
     }
+
     /* Countdown */
     .countdown {
       display: grid;
@@ -179,11 +281,12 @@
       margin: 0 auto;
     }
     .time-box {
-      background: var(--card);
-      border: 1px solid rgba(197, 160, 89, 0.35);
+      background: linear-gradient(145deg, rgba(59, 2, 16, 0.85), rgba(140, 98, 30, 0.35));
+      border: 1px solid rgba(230, 194, 120, 0.55);
       border-radius: 12px;
       padding: 18px 8px;
-      box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+      backdrop-filter: blur(4px);
     }
     .time-box .num {
       font-family: 'Cinzel', serif;
@@ -196,8 +299,9 @@
       font-size: 11px;
       text-transform: uppercase;
       letter-spacing: 1.5px;
-      color: var(--muted);
+      color: var(--text-muted);
     }
+
     /* Events */
     .events-grid {
       display: grid;
@@ -206,36 +310,38 @@
       margin-top: 20px;
     }
     .event-card {
-      background: var(--card);
+      background: linear-gradient(155deg, rgba(59, 2, 16, 0.88), rgba(122, 84, 24, 0.38));
       padding: 32px 24px;
       border-radius: 16px;
-      border: 1px solid rgba(197, 160, 89, 0.35);
-      box-shadow: 0 8px 24px rgba(0,0,0,0.04);
+      border: 1px solid rgba(230, 194, 120, 0.55);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.38);
+      backdrop-filter: blur(4px);
     }
     .event-card h3 {
       font-family: 'Cinzel', serif;
       font-size: 20px;
       margin-bottom: 12px;
-      color: var(--text);
+      color: var(--gold);
     }
     .event-card p {
       font-size: 14px;
-      color: var(--muted);
+      color: var(--text-light);
       margin-bottom: 6px;
     }
     .map-btn {
       display: inline-block;
       margin-top: 16px;
       padding: 10px 22px;
-      background: var(--gold);
-      color: #fff;
+      background: linear-gradient(135deg, #e6c278, #b08028);
+      color: #2b010b;
       text-decoration: none;
       border-radius: 30px;
       font-size: 13px;
-      font-weight: 500;
-      transition: background 0.2s;
+      font-weight: 600;
+      transition: transform 0.2s;
     }
-    .map-btn:hover { background: #b08d47; }
+    .map-btn:hover { transform: scale(1.04); }
+
     /* Gallery */
     .gallery-grid {
       display: grid;
@@ -246,9 +352,10 @@
       aspect-ratio: 3 / 4;
       border-radius: 14px;
       overflow: hidden;
-      border: 1px solid rgba(197, 160, 89, 0.3);
-      background: #f3ece1;
+      border: 2px solid rgba(230, 194, 120, 0.65);
+      background: #3b0210;
       position: relative;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.4);
     }
     .gallery-item img {
       width: 100%;
@@ -258,21 +365,39 @@
       transition: transform 0.4s ease;
     }
     .gallery-item:hover img { transform: scale(1.05); }
+
     footer {
       text-align: center;
       padding: 36px 20px;
-      background: #f6efe4;
-      border-top: 1px solid rgba(197, 160, 89, 0.3);
+      background: rgba(31, 0, 7, 0.85);
+      border-top: 1px solid rgba(230, 194, 120, 0.45);
       font-family: 'Cormorant Garamond', serif;
-      font-size: 18px;
-      color: var(--muted);
+      font-size: 19px;
+      color: var(--gold);
     }
   </style>
 </head>
 <body>
 
+  <!-- Welcome Cover Screen -->
+  <div id="welcome-screen">
+    <div class="welcome-frame">
+      <p class="welcome-tag">Wedding Invitation</p>
+      <h2 class="welcome-names">
+        Harisankar
+        <span>&amp;</span>
+        Athira
+      </h2>
+      <p class="welcome-details">
+        Tuesday, December 22, 2026<br>
+        Anaswara Auditorium, Muttom, Haripad
+      </p>
+      <button class="open-invite-btn" id="openInviteBtn">✨ Tap to Open Invitation ✨</button>
+    </div>
+  </div>
+
   <!-- Background Music -->
-  <audio id="bgMusic" loop autoplay>
+  <audio id="bgMusic" loop preload="auto">
     <source src="music1.mp3" type="audio/mpeg">
   </audio>
   <button class="music-btn" id="musicToggle">🎵 Play Music</button>
@@ -349,12 +474,12 @@
   </footer>
 
   <script>
-    // 1. Photo Gallery Configuration (Upload photo1.jpg to photo4.jpg in GitHub)
+    // 1. Photo Gallery Configuration
     const PHOTOS = [
       "photo1.jpeg",
       "photo2.jpeg",
       "photo3.jpeg",
-      "photo4.jpeg" 
+      "photo4.jpeg"
     ];
 
     const galleryEl = document.getElementById("gallery");
@@ -365,34 +490,39 @@
       img.src = src;
       img.alt = `Harisankar and Athira Moment ${index + 1}`;
       img.onerror = () => {
-        img.src = "https://placehold.co/400x530/f3ece1/c5a059?text=Upload+" + src;
+        img.src = "https://placehold.co/400x530/4a0415/e6c278?text=Upload+" + src;
       };
       div.appendChild(img);
       galleryEl.appendChild(div);
     });
 
-  // 2. Music Autoplay & Toggle
+    // 2. Welcome Screen & Music Autoplay
+    const welcomeScreen = document.getElementById("welcome-screen");
+    const openInviteBtn = document.getElementById("openInviteBtn");
     const music = document.getElementById("bgMusic");
     const musicBtn = document.getElementById("musicToggle");
     let isPlaying = false;
 
-    function startMusic() {
+    function playBackgroundMusic() {
       music.play().then(() => {
         isPlaying = true;
         musicBtn.textContent = "⏸ Pause Music";
-        document.removeEventListener("click", startMusic);
-        document.removeEventListener("touchstart", startMusic);
-        document.removeEventListener("scroll", startMusic);
       }).catch(() => {
         isPlaying = false;
         musicBtn.textContent = "🎵 Play Music";
       });
     }
 
-    window.addEventListener("load", startMusic);
-    document.addEventListener("click", startMusic);
-    document.addEventListener("touchstart", startMusic);
-    document.addEventListener("scroll", startMusic);
+    function openInvitation() {
+      welcomeScreen.classList.add("opened");
+      playBackgroundMusic();
+      setTimeout(() => {
+        welcomeScreen.style.display = "none";
+      }, 950);
+    }
+
+    openInviteBtn.addEventListener("click", openInvitation);
+    welcomeScreen.addEventListener("click", openInvitation);
 
     musicBtn.addEventListener("click", (e) => {
       e.stopPropagation();
@@ -401,11 +531,10 @@
         musicBtn.textContent = "🎵 Play Music";
         isPlaying = false;
       } else {
-        music.play();
-        musicBtn.textContent = "⏸ Pause Music";
-        isPlaying = true;
+        playBackgroundMusic();
       }
     });
+
     // 3. Countdown Timer to December 22, 2026
     const targetDate = new Date("December 22, 2026 10:00:00").getTime();
     setInterval(() => {
@@ -429,7 +558,7 @@
     ctx.fillStyle = grad;
     ctx.fillRect(0, 0, 300, 140);
 
-    ctx.fillStyle = "#5a4628";
+    ctx.fillStyle = "#3b0210";
     ctx.font = "600 15px Montserrat, sans-serif";
     ctx.textAlign = "center";
     ctx.fillText("✨ Scratch Here ✨", 150, 75);
