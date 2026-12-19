@@ -272,7 +272,7 @@
 <body>
 
   <!-- Background Music -->
-  <audio id="bgMusic" loop>
+  <audio id="bgMusic" loop autoplay>
     <source src="music1.mp3" type="audio/mpeg">
   </audio>
   <button class="music-btn" id="musicToggle">🎵 Play Music</button>
@@ -371,22 +371,41 @@
       galleryEl.appendChild(div);
     });
 
-    // 2. Music Toggle
+  // 2. Music Autoplay & Toggle
     const music = document.getElementById("bgMusic");
     const musicBtn = document.getElementById("musicToggle");
     let isPlaying = false;
 
-    musicBtn.addEventListener("click", () => {
+    function startMusic() {
+      music.play().then(() => {
+        isPlaying = true;
+        musicBtn.textContent = "⏸ Pause Music";
+        document.removeEventListener("click", startMusic);
+        document.removeEventListener("touchstart", startMusic);
+        document.removeEventListener("scroll", startMusic);
+      }).catch(() => {
+        isPlaying = false;
+        musicBtn.textContent = "🎵 Play Music";
+      });
+    }
+
+    window.addEventListener("load", startMusic);
+    document.addEventListener("click", startMusic);
+    document.addEventListener("touchstart", startMusic);
+    document.addEventListener("scroll", startMusic);
+
+    musicBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
       if (isPlaying) {
         music.pause();
         musicBtn.textContent = "🎵 Play Music";
+        isPlaying = false;
       } else {
-        music.play().catch(() => alert("Please upload music.mp3 to your GitHub folder first!"));
+        music.play();
         musicBtn.textContent = "⏸ Pause Music";
+        isPlaying = true;
       }
-      isPlaying = !isPlaying;
     });
-
     // 3. Countdown Timer to December 22, 2026
     const targetDate = new Date("December 22, 2026 10:00:00").getTime();
     setInterval(() => {
